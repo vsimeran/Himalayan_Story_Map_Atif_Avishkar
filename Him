@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildlife & Flora of the Himalayas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest: #1e3a2a;
+    --moss: #3d6b4f;
+    --sage: #7aaa8a;
+    --cream: #f5f0e8;
+    --sand: #e8dfc8;
+    --stone: #8a8070;
+    --dark: #111a14;
+    --snow: #f8f6f2;
+    --rust: #9b4a1e;
+    --sky: #c4d9e6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(30, 58, 42, 0.96);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 52px;
+  }
+  .nav-brand {
+    color: var(--sage);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 52px;
+  }
+  .hero-mountains {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 720px;
+  }
+  .hero-eyebrow {
+    color: var(--sage);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    color: var(--snow);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero-sub {
+    color: rgba(248,246,242,0.65);
+    font-size: 16px;
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+  }
+  .hero-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(248,246,242,0.5);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll:hover { color: var(--sage); }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ELEVATION DIAGRAM */
+  .elevation-section {
+    background: var(--forest);
+    padding: 4rem 0 0;
+  }
+  .elevation-label {
+    text-align: center;
+    color: var(--sage);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+  .elev-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--snow);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+  .elev-sub {
+    color: rgba(248,246,242,0.55);
+    text-align: center;
+    font-style: italic;
+    font-size: 15px;
+    margin-bottom: 3rem;
+  }
+  .elev-interactive {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    padding-bottom: 0;
+  }
+  .elev-chart-wrap {
+    position: relative;
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px 12px 0 0;
+    padding: 2rem;
+  }
+  .elev-tooltip {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    background: rgba(20,50,30,0.95);
+    border: 1px solid rgba(122,170,138,0.3);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    width: 220px;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .elev-tooltip h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--sage);
+    font-size: 14px;
+    margin-bottom: 0.4rem;
+  }
+  .elev-tooltip p {
+    color: rgba(248,246,242,0.8);
+    font-size: 12px;
+    line-height: 1.55;
+    font-style: italic;
+  }
+  .species-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-bottom: 2.5rem;
+    justify-content: center;
+  }
+  .tag {
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid;
+  }
+  .tag-nilgai { background: rgba(155,74,30,0.2); border-color: var(--rust); color: #e8a070; }
+  .tag-chevrotain { background: rgba(100,80,40,0.2); border-color: #8a6a30; color: #c8a860; }
+  .tag-forest { background: rgba(40,90,55,0.2); border-color: var(--moss); color: var(--sage); }
+  .tag-subalpine { background: rgba(30,70,50,0.2); border-color: #4a8060; color: #90c8a0; }
+  .tag-alpine { background: rgba(100,140,160,0.2); border-color: #6090b0; color: #a0c8e0; }
+  .tag-pika { background: rgba(80,70,120,0.2); border-color: #6060a0; color: #a0a0d8; }
+  .tag:hover { filter: brightness(1.3); transform: translateY(-1px); }
+
+  /* CONTENT SECTIONS */
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .section + .section {
+    border-top: 1px solid var(--sand);
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: var(--forest);
+  }
+  .lead {
+    font-size: 19px;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    border-left: 3px solid var(--sage);
+    padding-left: 1.25rem;
+  }
+  p { margin-bottom: 1.25rem; color: #2a3a2e; }
+  p:last-child { margin-bottom: 0; }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .fact-card {
+    background: var(--snow);
+    border: 1px solid var(--sand);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--moss);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .fact-label {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.4;
+  }
+
+  .pull-quote {
+    background: var(--forest);
+    color: var(--snow);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--sage);
+    opacity: 0.4;
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+  .pull-quote p {
+    color: rgba(248,246,242,0.9);
+    font-style: italic;
+    font-size: 18px;
+    position: relative;
+  }
+  .pull-cite {
+    font-size: 12px !important;
+    font-style: normal !important;
+    color: rgba(122,170,138,0.8) !important;
+    margin-top: 1rem !important;
+    letter-spacing: 0.01em;
+    border-top: 1px solid rgba(122,170,138,0.2);
+    padding-top: 0.75rem !important;
+  }
+
+  .divider-img {
+    width: 100%;
+    height: 280px;
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .zone-bar {
+    display: flex;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+    gap: 2px;
+  }
+  .zone-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex: 1;
+    color: rgba(255,255,255,0.9);
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  footer p {
+    color: rgba(248,246,242,0.4);
+    font-size: 13px;
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--sage);
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Himalayan Ecology</span>
+  <ul class="nav-links">
+    <li><a href="#animals">Animals</a></li>
+    <li><a href="#flora">Flora</a></li>
+    <li><a href="#pikas">Pikas</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">An Ecological Story Map</p>
+    <h1 class="hero-title">Wildlife &amp; Flora of the Himalayas</h1>
+    <p class="hero-sub">Movement, distribution, and the ecosystem roles of animals and plants across one of Earth's most compressed landscapes</p>
+    <a href="#elevation" class="hero-scroll">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      scroll
+    </a>
+  </div>
+
+  <!-- Mountain silhouette SVG -->
+  <svg class="hero-mountains" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0a2218"/>
+        <stop offset="100%" stop-color="#1e3a2a"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="400" fill="url(#skyGrad)"/>
+    <!-- back range -->
+    <path d="M0 300 L80 200 L200 260 L340 140 L480 220 L600 100 L720 180 L840 80 L960 160 L1080 60 L1200 140 L1320 80 L1440 160 L1440 400 L0 400Z" fill="#12281a" opacity="0.7"/>
+    <!-- snow caps -->
+    <path d="M600 100 L560 170 L640 170Z" fill="#e8f0ee" opacity="0.5"/>
+    <path d="M840 80 L800 155 L880 155Z" fill="#e8f0ee" opacity="0.5"/>
+    <path d="M1080 60 L1040 140 L1120 140Z" fill="#e8f0ee" opacity="0.6"/>
+    <!-- mid range -->
+    <path d="M0 340 L120 260 L260 300 L400 200 L540 280 L680 180 L820 250 L960 170 L1100 230 L1240 150 L1380 220 L1440 200 L1440 400 L0 400Z" fill="#1a3225" opacity="0.9"/>
+    <!-- foreground -->
+    <path d="M0 380 L160 320 L320 360 L480 290 L640 340 L800 280 L960 330 L1120 270 L1280 320 L1440 290 L1440 400 L0 400Z" fill="#1e3a2a"/>
+    <!-- stars -->
+    <circle cx="100" cy="60" r="1" fill="white" opacity="0.6"/>
+    <circle cx="250" cy="30" r="1.5" fill="white" opacity="0.4"/>
+    <circle cx="400" cy="50" r="1" fill="white" opacity="0.5"/>
+    <circle cx="700" cy="25" r="1" fill="white" opacity="0.6"/>
+    <circle cx="900" cy="45" r="1.5" fill="white" opacity="0.3"/>
+    <circle cx="1100" cy="20" r="1" fill="white" opacity="0.5"/>
+    <circle cx="1300" cy="40" r="1" fill="white" opacity="0.6"/>
+    <circle cx="1400" cy="15" r="1.5" fill="white" opacity="0.4"/>
+  </svg>
+</section>
+
+<!-- ELEVATION DIAGRAM -->
+<section class="elevation-section" id="elevation">
+  <div class="elev-interactive">
+    <p class="elevation-label">Interactive elevation guide</p>
+    <h2 class="elev-title">Who lives where</h2>
+    <p class="elev-sub">Hover over the elevation zones to see what lives there</p>
+
+    <div class="elev-chart-wrap">
+      <div class="elev-tooltip" id="elev-tooltip">
+        <h4 id="tt-title">Hover a zone</h4>
+        <p id="tt-body">Move your cursor over the elevation diagram below to explore each zone.</p>
+      </div>
+
+      <svg id="elev-svg" viewBox="0 0 780 280" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <defs>
+          <clipPath id="mtn-clip">
+            <path d="M0 280 L130 180 L260 210 L390 80 L520 160 L650 100 L780 140 L780 280Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- Y axis labels -->
+        <text x="8" y="86" fill="rgba(122,170,138,0.7)" font-size="10" font-family="'Source Serif 4',serif">5000m</text>
+        <text x="8" y="140" fill="rgba(122,170,138,0.7)" font-size="10" font-family="'Source Serif 4',serif">3500m</text>
+        <text x="8" y="194" fill="rgba(122,170,138,0.7)" font-size="10" font-family="'Source Serif 4',serif">2000m</text>
+        <text x="8" y="248" fill="rgba(122,170,138,0.7)" font-size="10" font-family="'Source Serif 4',serif">500m</text>
+
+        <!-- Dotted grid lines -->
+        <line x1="44" y1="82" x2="776" y2="82" stroke="rgba(122,170,138,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="44" y1="136" x2="776" y2="136" stroke="rgba(122,170,138,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="44" y1="190" x2="776" y2="190" stroke="rgba(122,170,138,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="44" y1="244" x2="776" y2="244" stroke="rgba(122,170,138,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Mountain zones (stacked colored bands clipped to mountain shape) -->
+        <!-- Lowland/Plains: 0-500m (y: 244-280) -->
+        <rect x="44" y="244" width="732" height="36" fill="#9b4a1e" opacity="0.4" clip-path="url(#mtn-clip)" 
+              style="cursor:pointer" data-zone="lowland"/>
+        <!-- Foothills/Scrub: 500-2000m (y: 190-244) -->
+        <rect x="44" y="190" width="732" height="54" fill="#7a6a1e" opacity="0.45" clip-path="url(#mtn-clip)"
+              style="cursor:pointer" data-zone="foothills"/>
+        <!-- Subalpine forest: 2000-3500m (y: 136-190) -->
+        <rect x="44" y="136" width="732" height="54" fill="#1e5a2a" opacity="0.7" clip-path="url(#mtn-clip)"
+              style="cursor:pointer" data-zone="subalpine"/>
+        <!-- Alpine meadow: 3500-5000m (y: 82-136) -->
+        <rect x="44" y="82" width="732" height="54" fill="#3060a0" opacity="0.4" clip-path="url(#mtn-clip)"
+              style="cursor:pointer" data-zone="alpine"/>
+        <!-- Snow/rock: >5000m (y: 0-82) -->
+        <rect x="44" y="0" width="732" height="82" fill="#8090a8" opacity="0.35" clip-path="url(#mtn-clip)"
+              style="cursor:pointer" data-zone="snow"/>
+
+        <!-- Mountain outline -->
+        <path d="M44 280 L130 180 L260 210 L390 80 L520 160 L650 100 L780 140 L780 280Z" 
+              fill="none" stroke="rgba(122,170,138,0.4)" stroke-width="1.5"/>
+
+        <!-- Snow cap highlight -->
+        <path d="M390 80 L360 118 L420 118Z" fill="rgba(240,245,248,0.5)"/>
+        <path d="M650 100 L628 130 L672 130Z" fill="rgba(240,245,248,0.4)"/>
+
+        <!-- Species markers -->
+        <!-- Nilgai: lowland/foothills -->
+        <circle cx="100" cy="255" r="6" fill="#e87040" opacity="0.9" style="cursor:pointer" data-zone="lowland"/>
+        <circle cx="200" cy="240" r="6" fill="#e87040" opacity="0.9" style="cursor:pointer" data-zone="foothills"/>
+        <text x="108" y="258" fill="#e87040" font-size="10" font-family="'Source Serif 4',serif">nilgai</text>
+
+        <!-- Chevrotain: foothills forest -->
+        <circle cx="280" cy="220" r="6" fill="#c8a040" opacity="0.9" style="cursor:pointer" data-zone="foothills"/>
+        <text x="290" y="223" fill="#c8a040" font-size="10" font-family="'Source Serif 4',serif">chevrotain</text>
+
+        <!-- Flora zones labels -->
+        <text x="500" y="218" fill="rgba(200,200,150,0.8)" font-size="10" font-family="'Source Serif 4',serif" font-style="italic">oak &amp; rhododendron</text>
+        <text x="470" y="165" fill="rgba(140,200,160,0.8)" font-size="10" font-family="'Source Serif 4',serif" font-style="italic">fir, birch, yew</text>
+        <text x="460" y="112" fill="rgba(150,190,230,0.8)" font-size="10" font-family="'Source Serif 4',serif" font-style="italic">alpine meadow grasses</text>
+
+        <!-- Pika range -->
+        <rect x="44" y="86" width="732" height="102" fill="none" stroke="#8080c8" stroke-width="1.5" stroke-dasharray="5 3" clip-path="url(#mtn-clip)" style="cursor:pointer" data-zone="pika"/>
+        <text x="56" y="102" fill="rgba(160,160,220,0.85)" font-size="11" font-family="'Source Serif 4',serif" font-style="italic">pika range (2000-5000m)</text>
+      </svg>
+
+      <div class="species-tags">
+        <span class="tag tag-nilgai" data-zone="lowland">Nilgai</span>
+        <span class="tag tag-chevrotain" data-zone="foothills">Chevrotain</span>
+        <span class="tag tag-forest" data-zone="foothills">Oak &amp; Rhododendron Forest</span>
+        <span class="tag tag-subalpine" data-zone="subalpine">Fir, Birch &amp; Yew Belt</span>
+        <span class="tag tag-alpine" data-zone="alpine">Alpine Meadows</span>
+        <span class="tag tag-pika" data-zone="pika">Pikas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NILGAI & CHEVROTAIN -->
+<section class="section fade-in" id="animals">
+  <p class="section-eyebrow">Movement &amp; Distribution</p>
+  <h2 class="section-title">Nilgai and Chevrotain</h2>
+
+  <p class="lead">Two very different animals, both showing up near the Himalayan foothills, both mostly staying low.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Nilgai</h3>
+
+  <p>A movement study out of Texas established the baseline for nilgai behavior. These animals cover a lot of ground. Home ranges run into the thousands of hectares, and they cross fences, roads, and other barriers without much hesitation. That behavior holds in their native range too, not just Texas.</p>
+
+  <p>In northern India, they show up regularly in Uttar Pradesh and Himachal Pradesh, right along the Himalayan edge. But calling that a "Himalayan" presence is a stretch. These are lowland animals. Their preferred habitat is plains, agricultural edges, and dry scrub. The foothills are about as high as they go.</p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <span class="fact-num">1000s</span>
+      <span class="fact-label">hectares in typical nilgai home range</span>
+    </div>
+    <div class="fact-card">
+      <span class="fact-num">&lt;1000m</span>
+      <span class="fact-label">typical nilgai elevation ceiling</span>
+    </div>
+    <div class="fact-card">
+      <span class="fact-num">2 states</span>
+      <span class="fact-label">UP &amp; Himachal Pradesh most documented near Himalayas</span>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Chevrotain (Mouse-Deer)</h3>
+
+  <p>Chevrotains are the opposite of wide-ranging. They're small, secretive, highly territorial, and completely dependent on dense forest cover. Himalayan-specific data on them is sparse. The broader picture from tropical forest studies is consistent though. They don't move far, and they avoid open ground entirely.</p>
+
+  <div class="pull-quote">
+    <p>"Nilgai are found in a variety of habitats from level ground to hillsides, in thin brush with scattered trees to cultivated plains, but not in thick forests."</p>
+    <p class="pull-cite">Upadhyay, M.K. (2023). Impact of Nilgai on Flora and Fauna in Kaushambi, Uttar Pradesh. International Journal of Novel Research and Development, 8(12).</p>
+  </div>
+
+  <p>Without dense understory, chevrotains are exposed. That rules out most of what you'd find above the foothills. Nilgai too stay in the agricultural lowlands and scrub, using the foothill edge as an outer boundary rather than a gateway into mountain terrain.</p>
+</section>
+
+<!-- Scenic divider -->
+<div class="divider-img">
+  <svg viewBox="0 0 1440 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1440" height="280" fill="#0d2218"/>
+    <!-- Forest silhouette -->
+    <g fill="#0a1f14">
+      <!-- Tree shapes -->
+      <polygon points="100,280 130,180 160,280"/>
+      <polygon points="140,280 175,160 210,280"/>
+      <polygon points="200,280 240,190 280,280"/>
+      <polygon points="260,280 295,170 330,280"/>
+      <polygon points="310,280 350,155 390,280"/>
+      <polygon points="360,280 400,175 440,280"/>
+      <polygon points="410,280 448,165 486,280"/>
+      <polygon points="470,280 510,178 550,280"/>
+      <polygon points="530,280 570,160 610,280"/>
+      <polygon points="590,280 635,150 680,280"/>
+      <polygon points="650,280 695,168 740,280"/>
+      <polygon points="710,280 752,158 794,280"/>
+      <polygon points="770,280 815,170 860,280"/>
+      <polygon points="830,280 870,162 910,280"/>
+      <polygon points="880,280 920,175 960,280"/>
+      <polygon points="930,280 975,155 1020,280"/>
+      <polygon points="990,280 1028,168 1066,280"/>
+      <polygon points="1040,280 1080,160 1120,280"/>
+      <polygon points="1100,280 1140,172 1180,280"/>
+      <polygon points="1150,280 1192,158 1234,280"/>
+      <polygon points="1200,280 1248,170 1296,280"/>
+      <polygon points="1260,280 1305,162 1350,280"/>
+      <polygon points="1310,280 1358,175 1406,280"/>
+      <polygon points="1380,280 1410,168 1440,280"/>
+    </g>
+    <!-- Mist layer -->
+    <rect width="1440" height="80" y="180" fill="rgba(61,107,79,0.25)"/>
+    <!-- Mountains far back -->
+    <path d="M0 220 L200 130 L400 190 L600 100 L800 160 L1000 90 L1200 150 L1440 110 L1440 280 L0 280Z" fill="#142a1c" opacity="0.6"/>
+    <text x="720" y="120" text-anchor="middle" fill="rgba(122,170,138,0.5)" font-family="'Source Serif 4',Georgia,serif" font-size="13" font-style="italic" letter-spacing="4">the subalpine belt</text>
+  </svg>
+</div>
+
+<!-- FLORA -->
+<section class="section fade-in" id="flora">
+  <p class="section-eyebrow">Plant Communities</p>
+  <h2 class="section-title">Flora of the Himalayas</h2>
+
+  <p class="lead">The vegetation here isn't random. It's structured, connected in specific ways, and actively shaped by the animals sharing the space.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Elevation Zones</h3>
+
+  <p>Going up in altitude, the Himalayas compress an enormous range of plant communities into a short vertical distance. That's what makes it one of the highest-biodiversity plant systems on Earth.</p>
+
+  <div class="zone-bar">
+    <div class="zone-seg" style="background:#4a3010; flex:2;">Plains &amp; scrub</div>
+    <div class="zone-seg" style="background:#3d5a20; flex:2.5;">Oak &amp; Rhododendron</div>
+    <div class="zone-seg" style="background:#1a4530; flex:2.5;">Fir, Birch, Yew</div>
+    <div class="zone-seg" style="background:#2a5070; flex:2;">Alpine meadows</div>
+    <div class="zone-seg" style="background:#5a6a7a; flex:1.5;">Snow &amp; rock</div>
+  </div>
+
+  <p style="font-size:13px; color:var(--stone); font-style:italic; margin-top:-0.5rem; margin-bottom:2rem;">Approximate vegetation zones from foothills to high alpine, west to east gradient</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Hub Habitats and Connectivity</h3>
+
+  <p>A network-based ecological study looked at how species like fir, birch, and yew populations are spread across the landscape. What comes out isn't a uniform distribution. Instead, certain hub habitats do the heavy lifting, connecting plant populations across valleys and ridgelines through seed dispersal. Take those hubs out and populations become isolated.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Grazing and Diversity</h3>
+
+  <p>High-altitude rangeland research found something counterintuitive. Grazing by animals can increase plant species richness in some areas, even as it reduces overall vegetation cover. It is not a straightforward negative relationship.</p>
+
+  <p>This matters because it means Himalayan flora is being actively co-shaped by animals and by human pastoral activity, not just by climate. You can't fully understand the plant communities without accounting for who's eating them.</p>
+</section>
+
+<!-- PIKAS -->
+<section class="section fade-in" id="pikas" style="border-top: 1px solid var(--sand);">
+  <p class="section-eyebrow">Alpine Specialist</p>
+  <h2 class="section-title">Pikas and Their Ecological Role</h2>
+
+  <p class="lead">Pikas live in the cold, rocky upper stretches of the Himalayas. For their size, they do a lot for the ecosystem around them.</p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <span class="fact-num">2–5km</span>
+      <span class="fact-label">elevation range pikas occupy (roughly)</span>
+    </div>
+    <div class="fact-card">
+      <span class="fact-num">talus</span>
+      <span class="fact-label">rock pile habitat they depend on</span>
+    </div>
+    <div class="fact-card">
+      <span class="fact-num">keystone</span>
+      <span class="fact-label">role in alpine food web as prey species</span>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Distribution and Adaptability</h3>
+
+  <p>Genetic sampling across the Himalayas showed pikas living across a wide elevation band, from around 2,000 to 5,000 meters, overlapping with multiple other species throughout that range. They're not fragile relics clinging to a narrow niche. Within cold mountain environments, they're genuinely adaptable.</p>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Behavior and Microclimate</h3>
+
+  <p>Research on Royle's pika got into the detail of how temperature and humidity inside their rock crevice habitats affects what they do throughout the day. Pikas move around within their talus slope homes to avoid getting too hot. Given the variability of alpine conditions, that kind of behavioral flexibility is what keeps them alive across seasons.</p>
+
+  <div class="pull-quote">
+    <p>"Royle's pika avoids heat stress by reducing activity during warm midday hours and taking shelter in microclimatically favourable cooler talus habitat."</p>
+    <p class="pull-cite">Bhattacharyya, S., Adhikari, B.S., and Rawat, G.S. (2014). Influence of microclimate on the activity of Royle's pika in the western Himalaya, India. Zoological Studies, 53(73).</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin: 2rem 0 0.75rem;">Ecosystem Engineering</h3>
+
+  <p>Beyond surviving in harsh conditions, pikas actively shape the environment around them. Their grazing and burrowing changes local plant communities and tends to increase diversity. As a key prey species, they sit at a critical point in the Himalayan food web. Their presence or absence gets felt at every level above them.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-title">Himalayan Ecology Story Map</p>
+  <p>Based on peer-reviewed research on nilgai movement ecology, chevrotain forest behavior, Himalayan plant connectivity, and pika microclimate responses.</p>
+  <br>
+  <p style="opacity:0.55; font-size:12px; line-height:1.9; text-align:left; max-width:680px; margin:0 auto;">
+    Bhattacharyya, S., Adhikari, B.S., and Rawat, G.S. (2014). Influence of microclimate on the activity of Royle's pika in the western Himalaya, India. <em>Zoological Studies</em>, 53(73).<br>
+    Moczygemba, J.D., Hewitt, D.G., Campbell, T.A., Ortega-S, J.A., Feild, J., and Hellickson, M.W. (2012). Home Ranges of the Nilgai Antelope in Texas. <em>The Southwestern Naturalist</em>, 57(1), 26-30.<br>
+    Upadhyay, M.K. (2023). Impact of Nilgai on Flora and Fauna in Kaushambi, Uttar Pradesh. <em>International Journal of Novel Research and Development</em>, 8(12).<br>
+    Sliwa, K.M. et al. (2023). Movement ecology of exotic nilgai antelope. <em>Ecosphere</em>. doi:10.1002/ecs2.4401.
+  </p>
+</footer>
+
+<script>
+  const zoneData = {
+    lowland: {
+      title: 'Lowland plains (below 500m)',
+      body: 'Nilgai territory. These large antelopes prefer agricultural edges, dry scrub, and open plains. Home ranges run into the thousands of hectares. Commonly documented in UP and Himachal Pradesh near the Himalayan border.'
+    },
+    foothills: {
+      title: 'Foothills and forest edge (500 to 2000m)',
+      body: 'Transition zone. Nilgai reach their upper limit here. Chevrotains stay in dense forest patches throughout this belt. They need cover and avoid open terrain. Oak and rhododendron forests begin in this zone.'
+    },
+    subalpine: {
+      title: 'Subalpine forest (2000 to 3500m)',
+      body: 'Fir, birch, and yew dominate. Hub habitats in this zone link plant populations across ridgelines through seed dispersal. Grazing animals shape species richness here. This is also the lower edge of pika range.'
+    },
+    alpine: {
+      title: 'Alpine meadows (3500 to 5000m)',
+      body: 'Grasses and low herbs above the treeline. Pikas are active throughout this zone. Plant diversity is high but vegetation cover is sparse. Grazing effects on species richness are significant here.'
+    },
+    snow: {
+      title: 'Snow and rock (above 5000m)',
+      body: 'Permanent snow and exposed rock. Very few species survive here year-round. Upper limit for most wildlife movement, including pikas.'
+    },
+    pika: {
+      title: 'Pika range (2000 to 5000m)',
+      body: 'Pikas are small rabbit relatives that occupy a wide elevation band. They live in talus slopes, which are piles of broken rock, and adjust their daily activity based on temperature and humidity. They are a crucial prey species for many Himalayan predators.'
+    }
+  };
+
+  const tooltip = document.getElementById('elev-tooltip');
+  const ttTitle = document.getElementById('tt-title');
+  const ttBody = document.getElementById('tt-body');
+
+  function showZone(zone) {
+    if (zoneData[zone]) {
+      ttTitle.innerHTML = zoneData[zone].title;
+      ttBody.innerHTML = zoneData[zone].body;
+      tooltip.style.opacity = '1';
+    }
+  }
+
+  document.querySelectorAll('[data-zone]').forEach(el => {
+    el.addEventListener('mouseenter', () => showZone(el.dataset.zone));
+    el.addEventListener('click', () => showZone(el.dataset.zone));
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
